@@ -292,6 +292,13 @@ function tandaiMenu(i) {
 }
 
 function gantiLayar(ke) {
+  // muat gambar latar hanya saat layar tersebut dibuka (agar masuk web awal ringan)
+  const bgImg = $(`.bg-image[data-untuk="${ke}"] img[data-src]`);
+  if (bgImg) {
+    bgImg.src = bgImg.dataset.src;
+    bgImg.removeAttribute("data-src");
+  }
+
   $$(".screen").forEach((s) => s.classList.toggle("active", s.id === ke));
   layarAktif = ke;
   document.body.dataset.screen = ke;
@@ -319,11 +326,11 @@ function pindah(ke) {
 
   sedangPindah = true;
   wipe.classList.add("go");
-  setTimeout(() => gantiLayar(ke), 380);
+  setTimeout(() => gantiLayar(ke), 220);
   setTimeout(() => {
     wipe.classList.remove("go");
     sedangPindah = false;
-  }, 900);
+  }, 560);
 }
 
 function animasiBar() {

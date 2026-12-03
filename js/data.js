@@ -38,6 +38,15 @@ const DATA = {
       link: "https://rafhmdbhny.itch.io/cak-pie-far-from-home",
     },
     {
+      judul: "Shoot them, Michael!",
+      tag: "Game · On Going",
+      tahun: "2026",
+      stack: "Dalam Pengembangan",
+      deskripsi: "Proyek game yang sedang dalam tahap pengembangan. " +
+                 "Nantikan rilisnya segera.",
+      link: "",
+    },
+    {
       judul: "Araya & Ciputra: Wrong School",
       tag: "Game · Horor",
       tahun: "2026",

@@ -205,7 +205,7 @@ main {
 }
 
 .tagline {
-  background: rgba(11, 11, 15, 0.88);
+  background: rgba(11, 11, 15, 0.92);
   border: 1px solid #23232c;
   border-left: 4px solid var(--merah);
   padding: 16px 20px;
@@ -215,7 +215,6 @@ main {
   font-size: .88rem;
   margin: 0 0 28px;
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(4px);
 }
 
 /* ============================================================
@@ -454,6 +453,13 @@ main {
 .card[data-jenis="scratch"] .tag {
   background: var(--putih);
   color: var(--hitam);
+}
+
+/* proyek on going diberi aksen garis merah agar statusnya langsung terlihat */
+.card[data-jenis="kosong"] .tag {
+  background: #1a1a22;
+  border: 1px solid var(--merah);
+  color: var(--putih);
 }
 
 .card h3 {
@@ -746,13 +752,14 @@ main {
   display: block;
   background: var(--hitam);
   transform: translateX(-101%);
+  will-change: transform;
 }
 
 #wipe i:nth-child(2) { background: var(--merah) }
 
-#wipe.go i { animation: sapu .75s cubic-bezier(.76, 0, .24, 1) both }
-#wipe.go i:nth-child(2) { animation-delay: .05s }
-#wipe.go i:nth-child(3) { animation-delay: .10s }
+#wipe.go i { animation: sapu .48s cubic-bezier(.76, 0, .24, 1) both }
+#wipe.go i:nth-child(2) { animation-delay: .04s }
+#wipe.go i:nth-child(3) { animation-delay: .08s }
 
 @keyframes sapu {
   0%   { transform: translateX(-101%) }
@@ -844,23 +851,7 @@ main {
    Tiap .bg-video punya data-untuk berisi nama layar.
    app.js mengisi body[data-screen] setiap kali layar berganti.
    ============================================================ */
-.bg-video {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .7s ease;
-}
-
-body[data-screen="home"] .bg-video[data-untuk="home"] { opacity: 1 }
-body[data-screen="projects"] .bg-video[data-untuk="projects"] { opacity: 1 }
-body[data-screen="skills"] .bg-video[data-untuk="skills"] { opacity: 1 }
-body[data-screen="certificates"] .bg-image[data-untuk="certificates"] { opacity: 1 }
-body[data-screen="about"] .bg-image[data-untuk="about"] { opacity: 1; }
-body[data-screen="contact"] .bg-image[data-untuk="contact"] { opacity: 1; }
-
+.bg-video,
 .bg-image {
   position: fixed;
   inset: 0;
@@ -868,7 +859,20 @@ body[data-screen="contact"] .bg-image[data-untuk="contact"] { opacity: 1; }
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
-  transition: opacity .7s ease;
+  visibility: hidden;
+  contain: strict;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+
+body[data-screen="home"] .bg-video[data-untuk="home"],
+body[data-screen="projects"] .bg-video[data-untuk="projects"],
+body[data-screen="skills"] .bg-video[data-untuk="skills"],
+body[data-screen="certificates"] .bg-image[data-untuk="certificates"],
+body[data-screen="about"] .bg-image[data-untuk="about"],
+body[data-screen="contact"] .bg-image[data-untuk="contact"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease, visibility 0s;
 }
 
 .bg-image img {
@@ -876,7 +880,6 @@ body[data-screen="contact"] .bg-image[data-untuk="contact"] { opacity: 1; }
   height: 100%;
   object-fit: cover;
   opacity: .55;
-  filter: contrast(1.05) saturate(.95);
 }
 
 .bg-video video {
@@ -884,7 +887,6 @@ body[data-screen="contact"] .bg-image[data-untuk="contact"] { opacity: 1; }
   height: 100%;
   object-fit: cover;
   opacity: .62;
-  filter: contrast(1.05) saturate(.9);
 }
 
 /* lapisan tipis: video tetap terlihat, teks tetap terbaca */
