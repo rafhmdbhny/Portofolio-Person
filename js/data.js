@@ -29,6 +29,15 @@ const DATA = {
      link boleh "" kalau belum ada (tombol "Buka" otomatis disembunyikan). */
   proyek: [
     {
+      judul: "Cak Pie: Far From Home",
+      tag: "Game 3D · Survival",
+      tahun: "2026",
+      stack: "Unity · itch.io",
+      deskripsi: "Gim 3D survival yang dibuat untuk Gimersia Inspire 2026. " +
+                 "Bisa langsung dimainkan di browser melalui itch.io.",
+      link: "https://rafhmdbhny.itch.io/cak-pie-far-from-home",
+    },
+    {
       judul: "Araya & Ciputra: Wrong School",
       tag: "Game · Horor",
       tahun: "2026",
